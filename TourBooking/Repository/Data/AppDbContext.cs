@@ -12,8 +12,8 @@ namespace Repository.Data
         {
             optionsBuilder.UseSqlServer(@"Server=(localdb)\MSSQLLocalDB;Database=TourBookingDb;Trusted_Connection=True;TrustServerCertificate=True");
         }
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
 
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Tour>().Property(t => t.Name).IsRequired().HasMaxLength(100);
             modelBuilder.Entity<Tour>().Property(t => t.Destination).IsRequired().HasMaxLength(100);
