@@ -26,6 +26,8 @@ namespace Repository.Data
 
             modelBuilder.Entity<Booking>().Property(b => b.CustomerName).IsRequired().HasMaxLength(100);
 
+            modelBuilder.Entity<Booking>().Property(b => b.TotalPrice).HasColumnType("decimal(18,2)");
+
             modelBuilder.Entity<Booking>()
                 .HasOne(b => b.Tour)
                 .WithMany(t => t.Bookings)
