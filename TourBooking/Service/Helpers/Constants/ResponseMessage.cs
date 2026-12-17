@@ -31,8 +31,10 @@ namespace Service.Helpers.Constants
         public const string StartDateTooFar = "Başlama tarixi 5 ildən uzaq ola bilməz.";
         public const string PriceMustBePositive = "Qiymət 0-dan böyük olmalıdır.";
         public const string PriceTooManyDecimals = "Qiymətdə vergüldən sonra ən çox 2 rəqəm ola bilər.";
+        public const string PriceTooHigh = "Qiymət 1 000 000-dan çox ola bilməz.";
         public const string CapacityMustBePositive = "Tutum 0-dan böyük olmalıdır.";
         public const string CapacityBelowBooked = "Tutum artıq rezerv olunmuş yerlərdən az ola bilməz.";
+        public const string TourHasActiveBookings = "Bu turda aktiv rezervasiya var, istiqamət və tarix dəyişdirilə bilməz.";
 
         // Booking
         public const string BookingNotFound = "Rezervasiya tapılmadı.";
@@ -46,18 +48,21 @@ namespace Service.Helpers.Constants
         public const string CancelSuccess = "Rezervasiya ləğv olundu.";
         public const string NoBookingsYet = "Hələ heç bir rezervasiya yoxdur.";
         public const string NoAvailableTours = "Rezervasiya üçün uyğun tur yoxdur (hamısı başlayıb və ya doludur).";
-        public const string CustomerNameInvalid = "Müştəri adında yalnız hərf, boşluq və tire ola bilər.";
+        public const string CustomerNameInvalid = "Müştəri adında yalnız hərf, boşluq, defis (-) və apostrof (') ola bilər.";
         public const string CancelledBookingCannotBeUpdated = "Ləğv olunmuş rezervasiyanı dəyişmək olmaz.";
 
         // User (Login / Register)
         public const string FullNameRequired = "Ad və soyad boş ola bilməz.";
-        public const string FullNameInvalid = "Ad və soyadda yalnız hərf, boşluq və tire ola bilər.";
+        public const string FullNameTwoParts = "Ad və soyad daxil edin (ən azı iki hissə).";
+        public const string FullNameInvalid = "Ad və soyadda yalnız hərf, defis (-) və apostrof (') ola bilər, rəqəm olmaz.";
         public const string EmailRequired = "E-poçt boş ola bilməz.";
         public const string EmailInvalid = "E-poçt formatı yanlışdır (məs. ad@mail.com).";
         public const string EmailAlreadyExists = "Bu e-poçt ilə artıq qeydiyyat var.";
-        public const string PasswordWeak = "Şifrə ən az 8 simvol olmalı, böyük hərf, kiçik hərf və rəqəm daxil etməlidir.";
+        public const string PasswordRequired = "Şifrə boş ola bilməz.";
+        public const string PasswordWeak = "Şifrə ən az 8 simvol olmalı, böyük hərf, kiçik hərf, rəqəm və xüsusi simvol daxil etməlidir.";
+        public const string ConfirmPasswordRequired = "Şifrənin təkrarı boş ola bilməz.";
         public const string PasswordsDoNotMatch = "Şifrələr uyğun gəlmir.";
-        public const string LoginFailed = "E-poçt və ya şifrə yanlışdır.";
+        public const string LoginFailed = "E-poçt və ya şifrə yanlışdır";
         public const string RegisterFirst = "Hesabınız yoxdursa, əvvəlcə qeydiyyatdan keçin.";
         public const string RegisterSuccess = "Qeydiyyat uğurla tamamlandı.";
         public const string LoginSuccess = "Sistemə uğurla daxil oldunuz.";
