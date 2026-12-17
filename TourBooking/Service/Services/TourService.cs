@@ -1,9 +1,11 @@
-﻿using System.Globalization;
+﻿using System.Text.RegularExpressions;
+using System.Globalization;
 using Domain.Models;
 using Repository.Repositories.IRepositories;
 using Service.Helpers.Constants;
 using Service.Helpers.Exceptions;
 using Service.Services.IServices;
+using Service.Helpers.Extensions;
 
 namespace Service.Services
 {
@@ -48,7 +50,8 @@ namespace Service.Services
 
         public void Delete(int id)
         {
-            throw new NotImplementedException();
+            Tour tour = GetById(id);
+            _tourRepository.Delete(tour);
         }
 
         public List<Tour> FilterTours(string? destination, decimal? minPrice, decimal? maxPrice, DateTime? dateFrom, DateTime? dateTo, int sortChoice)
@@ -88,6 +91,16 @@ namespace Service.Services
             return tour;
         }
 
+        public Tour GetTourForUpdate(int id)
+        {
+            Tour tour = GetById(id);
+
+            if (tour.StartDate < DateTime.Today)
+                throw new ValidationException(ResponseMessage.TourStartedCannotUpdate);
+
+            return tour;
+        }
+
         public List<(string Name, int BookedSeats)> GetMostBookedTours(int topCount)
         {
             throw new NotImplementedException();
@@ -100,7 +113,36 @@ namespace Service.Services
 
         public void Update(int id, string name, string destination, DateTime startDate, decimal price, int capacity)
         {
-            throw new NotImplementedException();
+            Tour tour = GetTourForUpdate(id);
+
+            name = ValidateName(name);
+            destination = ValidateDestination(destination);
+            startDate = startDate.Date;
+
+            if (name == tour.Name && destination == tour.Destination && startDate == tour.StartDate
+                && price == tour.Price && capacity == tour.Capacity)
+                throw new ValidationException(ResponseMessage.NoChanges);
+
+            int activeSeats = _tourRepository.GetActiveSeatCount(id);
+            bool destinationChanged = !destination.EqualsIgnoreCase(tour.Destination);
+            bool dateChanged = startDate != tour.StartDate;
+
+            if (activeSeats > 0 && (destinationChanged || dateChanged))
+                throw new ValidationException(ResponseMessage.TourHasActiveBookings);
+
+            CheckStartDate(startDate, tour.StartDate);
+            CheckPrice(price);
+            CheckCapacity(capacity, activeSeats);
+            CheckDuplicate(name, destination, startDate, id);
+
+            tour.Name = name;
+            tour.Destination = destination;
+            tour.StartDate = startDate;
+            tour.Price = price;
+            tour.Capacity = capacity;
+            tour.UpdatedAt = DateTime.Now;
+
+            _tourRepository.Update(tour);
         }
 
         public int ValidateCapacity(string? input, int bookedSeats = 0)
@@ -123,22 +165,30 @@ namespace Service.Services
 
         public string ValidateDestination(string? input)
         {
-            return ValidateText(input, ResponseMessage.DestinationRequired);
+            string destination = ValidateText(input, ResponseMessage.DestinationRequired);
+
+            if (destination.Any(char.IsDigit))
+                throw new ValidationException(ResponseMessage.DestinationHasDigits);
+
+            return destination;
         }
 
         public string ValidateName(string? input)
         {
             return ValidateText(input, ResponseMessage.NameRequired);
         }
-
         private static string ValidateText(string? input, string requiredMessage)
         {
             if (string.IsNullOrWhiteSpace(input))
                 throw new ValidationException(requiredMessage);
 
-            string text = input.Trim();
+            string text = Regex.Replace(input.Trim(), @"\s+", " ");
+
             if (text.Length > 100)
                 throw new ValidationException(ResponseMessage.TextTooLong);
+
+            if (!text.Any(char.IsLetter))
+                throw new ValidationException(ResponseMessage.TextMustContainLetter);
 
             return text;
         }
@@ -169,7 +219,7 @@ namespace Service.Services
 
         public DateTime ValidateStartDate(string? input, DateTime? currentDate = null)
         {
-            if (!DateTime.TryParseExact(input?.Trim(), "dd.MM.yyyy", CultureInfo.InvariantCulture,
+            if (!DateTime.TryParseExact(input?.Trim(), "d.M.yyyy", CultureInfo.InvariantCulture,
                                         DateTimeStyles.None, out DateTime date))
                 throw new ValidationException(ResponseMessage.InvalidDateFormat);
 

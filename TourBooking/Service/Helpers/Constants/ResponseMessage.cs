@@ -14,12 +14,18 @@ namespace Service.Helpers.Constants
         public const string CreateSuccess = "Uğurla yaradıldı.";
         public const string UpdateSuccess = "Uğurla yeniləndi.";
         public const string DeleteSuccess = "Uğurla silindi.";
+        public const string TextMustContainLetter = "Mətndə ən azı bir hərf olmalıdır.";
+        public const string NoChanges = "Heç bir dəyişiklik edilmədi.";
+        public const string UnexpectedError = "Gözlənilməz xəta baş verdi. Yenidən cəhd edin.";
+        public const string YesNoInvalid = "Yalnız b (bəli) və ya x (xeyr) daxil edin.";
+        public const string DeleteCancelled = "Silmə ləğv edildi.";
 
         // Filtr və sıralama
         public const string MinGreaterThanMax = "Minimum dəyər maksimumdan böyük ola bilməz.";
         public const string DateFromAfterTo = "Başlanğıc tarix son tarixdən sonra ola bilməz.";
         public const string InvalidSortChoice = "Sıralama üçün 1 (artan) və ya 2 (azalan) seçin.";
         public const string TopCountMustBePositive = "Say 0-dan böyük olmalıdır.";
+        public const string FilterPriceNegative = "Qiymət mənfi ola bilməz.";
 
         // Tour
         public const string TourNotFound = "Tur tapılmadı.";
@@ -35,6 +41,8 @@ namespace Service.Helpers.Constants
         public const string CapacityMustBePositive = "Tutum 0-dan böyük olmalıdır.";
         public const string CapacityBelowBooked = "Tutum artıq rezerv olunmuş yerlərdən az ola bilməz.";
         public const string TourHasActiveBookings = "Bu turda aktiv rezervasiya var, istiqamət və tarix dəyişdirilə bilməz.";
+        public const string DestinationHasDigits = "İstiqamətdə rəqəm ola bilməz.";
+        public const string TourStartedCannotUpdate = "Bu tur artıq başlayıb, onu dəyişmək olmaz.";
 
         // Booking
         public const string BookingNotFound = "Rezervasiya tapılmadı.";
@@ -50,6 +58,9 @@ namespace Service.Helpers.Constants
         public const string NoAvailableTours = "Rezervasiya üçün uyğun tur yoxdur (hamısı başlayıb və ya doludur).";
         public const string CustomerNameInvalid = "Müştəri adında yalnız hərf, boşluq, defis (-) və apostrof (') ola bilər.";
         public const string CancelledBookingCannotBeUpdated = "Ləğv olunmuş rezervasiyanı dəyişmək olmaz.";
+        public const string BookingTourStarted = "Tur artıq başlayıb, bu rezervasiyanı dəyişmək və ya ləğv etmək olmaz.";
+        public const string CustomerNameEdges = "Ad hərflə başlamalı və bitməlidir, defis və ya apostrof ardıcıl təkrarlana bilməz.";
+        public const string NoBookingsForTour = "Bu turun hələ rezervasiyası yoxdur.";
 
         // User (Login / Register)
         public const string FullNameRequired = "Ad və soyad boş ola bilməz.";

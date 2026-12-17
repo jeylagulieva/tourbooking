@@ -15,6 +15,7 @@ namespace Service.Services.IServices
         void Update(int id, string name, string destination, DateTime startDate, decimal price, int capacity);
         void Delete(int id);
         Tour GetById(int id);
+        Tour GetTourForUpdate(int id);
         List<Tour> GetAll();
 
         List<Tour> SearchTours(string? keyword);
