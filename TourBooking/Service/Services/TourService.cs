@@ -26,7 +26,24 @@ namespace Service.Services
 
         public void Create(string name, string destination, DateTime startDate, decimal price, int capacity)
         {
-            throw new NotImplementedException();
+            name = ValidateName(name);
+            destination = ValidateDestination(destination);
+            startDate = startDate.Date;
+            CheckStartDate(startDate, null);
+            CheckPrice(price);
+            CheckCapacity(capacity, 0);
+            CheckDuplicate(name, destination, startDate);
+
+            Tour tour = new Tour
+            {
+                Name = name,
+                Destination = destination,
+                StartDate = startDate,
+                Price = price,
+                Capacity = capacity
+            };
+
+            _tourRepository.Create(tour);
         }
 
         public void Delete(int id)
@@ -46,7 +63,7 @@ namespace Service.Services
 
         public List<Tour> GetAll()
         {
-            throw new NotImplementedException();
+            return _tourRepository.GetAll();
         }
 
         public int GetAvailableSeats(int tourId)
@@ -61,7 +78,14 @@ namespace Service.Services
 
         public Tour GetById(int id)
         {
-            throw new NotImplementedException();
+            if (id <= 0)
+                throw new ValidationException(ResponseMessage.IdMustBePositive);
+
+            Tour? tour = _tourRepository.GetById(id);
+            if (tour == null)
+                throw new NotFoundException(ResponseMessage.TourNotFound);
+
+            return tour;
         }
 
         public List<(string Name, int BookedSeats)> GetMostBookedTours(int topCount)
@@ -84,14 +108,19 @@ namespace Service.Services
             if (!int.TryParse(input?.Trim(), out int capacity))
                 throw new ValidationException(ResponseMessage.InvalidInput);
 
+            CheckCapacity(capacity, bookedSeats);
+            return capacity;
+        }
+
+        private static void CheckCapacity(int capacity, int bookedSeats)
+        {
             if (capacity <= 0)
                 throw new ValidationException(ResponseMessage.CapacityMustBePositive);
 
             if (capacity < bookedSeats)
                 throw new ValidationException(ResponseMessage.CapacityBelowBooked);
-
-            return capacity;
         }
+
         public string ValidateDestination(string? input)
         {
             return ValidateText(input, ResponseMessage.DestinationRequired);
@@ -122,6 +151,12 @@ namespace Service.Services
                                   CultureInfo.InvariantCulture, out decimal price))
                 throw new ValidationException(ResponseMessage.InvalidInput);
 
+            CheckPrice(price);
+            return price;
+        }
+
+        private static void CheckPrice(decimal price)
+        {
             if (price <= 0)
                 throw new ValidationException(ResponseMessage.PriceMustBePositive);
 
@@ -130,8 +165,6 @@ namespace Service.Services
 
             if (decimal.Round(price, 2) != price)
                 throw new ValidationException(ResponseMessage.PriceTooManyDecimals);
-
-            return price;
         }
 
         public DateTime ValidateStartDate(string? input, DateTime? currentDate = null)
@@ -140,16 +173,20 @@ namespace Service.Services
                                         DateTimeStyles.None, out DateTime date))
                 throw new ValidationException(ResponseMessage.InvalidDateFormat);
 
+            CheckStartDate(date, currentDate);
+            return date;
+        }
+
+        private static void CheckStartDate(DateTime date, DateTime? currentDate)
+        {
             if (date == currentDate)
-                return date;
+                return;
 
             if (date < DateTime.Today)
                 throw new ValidationException(ResponseMessage.StartDateInPast);
 
             if (date > DateTime.Today.AddYears(5))
                 throw new ValidationException(ResponseMessage.StartDateTooFar);
-
-            return date;
         }
     }
 }
