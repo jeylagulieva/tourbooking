@@ -9,6 +9,7 @@ namespace Service.Services.IServices
         DateTime ValidateStartDate(string? input, DateTime? currentDate = null);
         decimal ValidatePrice(string? input);
         int ValidateCapacity(string? input, int bookedSeats = 0);
+        decimal? ValidateFilterPrice(string? input, decimal? minPrice = null);
         void CheckDuplicate(string name, string destination, DateTime startDate, int excludeId = 0);
 
         void Create(string name, string destination, DateTime startDate, decimal price, int capacity);

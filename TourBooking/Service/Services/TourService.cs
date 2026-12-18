@@ -54,14 +54,36 @@ namespace Service.Services
             _tourRepository.Delete(tour);
         }
 
-        public List<Tour> FilterTours(string? destination, decimal? minPrice, decimal? maxPrice, DateTime? dateFrom, DateTime? dateTo, int sortChoice)
+        public List<Tour> FilterTours(string? destination, decimal? minPrice, decimal? maxPrice,
+                              DateTime? dateFrom, DateTime? dateTo, int sortChoice)
         {
-            throw new NotImplementedException();
+            if (string.IsNullOrWhiteSpace(destination))
+                destination = null;
+            else
+                destination = Regex.Replace(destination.Trim(), @"\s+", " ");
+
+            if (minPrice < 0 || maxPrice < 0)
+                throw new ValidationException(ResponseMessage.FilterPriceNegative);
+
+            if (minPrice > MaxPrice || maxPrice > MaxPrice)
+                throw new ValidationException(ResponseMessage.PriceTooHigh);
+
+            if (minPrice != null && maxPrice != null && minPrice > maxPrice)
+                throw new ValidationException(ResponseMessage.MinGreaterThanMax);
+
+            if (dateFrom != null && dateTo != null && dateFrom > dateTo)
+                throw new ValidationException(ResponseMessage.DateFromAfterTo);
+
+            if (sortChoice != 1 && sortChoice != 2)
+                throw new ValidationException(ResponseMessage.InvalidSortChoice);
+
+            return _tourRepository.Filter(destination, minPrice, maxPrice, dateFrom, dateTo, sortChoice == 1);
         }
 
         public int GetActiveSeatCount(int tourId)
         {
-            throw new NotImplementedException();
+            GetById(tourId);
+            return _tourRepository.GetActiveSeatCount(tourId);
         }
 
         public List<Tour> GetAll()
@@ -71,12 +93,14 @@ namespace Service.Services
 
         public int GetAvailableSeats(int tourId)
         {
-            throw new NotImplementedException();
+            Tour tour = GetById(tourId);
+            return tour.Capacity - _tourRepository.GetActiveSeatCount(tourId);
         }
 
         public int GetBookingCount(int tourId)
         {
-            throw new NotImplementedException();
+            GetById(tourId);
+            return _tourRepository.GetBookingCount(tourId);
         }
 
         public Tour GetById(int id)
@@ -103,12 +127,19 @@ namespace Service.Services
 
         public List<(string Name, int BookedSeats)> GetMostBookedTours(int topCount)
         {
-            throw new NotImplementedException();
+            if (topCount <= 0)
+                throw new ValidationException(ResponseMessage.TopCountMustBePositive);
+
+            return _tourRepository.GetMostBooked(topCount);
         }
 
         public List<Tour> SearchTours(string? keyword)
         {
-            throw new NotImplementedException();
+            if (string.IsNullOrWhiteSpace(keyword))
+                throw new ValidationException(ResponseMessage.SearchTextRequired);
+
+            keyword = Regex.Replace(keyword.Trim(), @"\s+", " ");
+            return _tourRepository.Search(keyword);
         }
 
         public void Update(int id, string name, string destination, DateTime startDate, decimal price, int capacity)
@@ -177,6 +208,7 @@ namespace Service.Services
         {
             return ValidateText(input, ResponseMessage.NameRequired);
         }
+
         private static string ValidateText(string? input, string requiredMessage)
         {
             if (string.IsNullOrWhiteSpace(input))
@@ -217,6 +249,28 @@ namespace Service.Services
                 throw new ValidationException(ResponseMessage.PriceTooManyDecimals);
         }
 
+        public decimal? ValidateFilterPrice(string? input, decimal? minPrice = null)
+        {
+            if (string.IsNullOrWhiteSpace(input))
+                return null;
+
+            string text = input.Trim().Replace(',', '.');
+
+            if (!decimal.TryParse(text, NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign,
+                                  CultureInfo.InvariantCulture, out decimal price))
+                throw new ValidationException(ResponseMessage.InvalidInput);
+
+            if (price < 0)
+                throw new ValidationException(ResponseMessage.FilterPriceNegative);
+
+            if (price > MaxPrice)
+                throw new ValidationException(ResponseMessage.PriceTooHigh);
+
+            if (minPrice != null && price < minPrice)
+                throw new ValidationException(ResponseMessage.MinGreaterThanMax);
+
+            return price;
+        }
         public DateTime ValidateStartDate(string? input, DateTime? currentDate = null)
         {
             if (!DateTime.TryParseExact(input?.Trim(), "d.M.yyyy", CultureInfo.InvariantCulture,

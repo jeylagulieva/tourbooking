@@ -8,6 +8,7 @@ namespace Domain.Models
         public int SeatCount { get; set; }
         public BookingStatus Status { get; set; } = BookingStatus.Active;
         public decimal TotalPrice { get; set; }
+
         public int TourId { get; set; }
         public Tour Tour { get; set; } = null!;
     }
