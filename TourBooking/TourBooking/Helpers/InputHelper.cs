@@ -1,6 +1,7 @@
 ﻿using System.Globalization;
 using Service.Helpers.Constants;
 using Service.Helpers.Exceptions;
+using Service.Helpers.Validators;
 
 namespace TourBooking.Helpers
 {
@@ -51,6 +52,18 @@ namespace TourBooking.Helpers
                     ConsoleHelper.Error(ex.Message);
                 }
             }
+        }
+
+        public static T? ReadEntity<T>(string prompt, Func<int, T> load) where T : class
+        {
+            return ReadValue<T?>($"{prompt} (0 = geri)", input =>
+            {
+                int id = InputValidator.ValidateIdOrBack(input);
+                if (id == 0)
+                    return null;
+
+                return load(id);
+            });
         }
 
         public static int ReadMenuChoice(int maxChoice)

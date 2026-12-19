@@ -114,8 +114,11 @@ namespace TourBooking.Controllers
             }
 
             PrintTours(tours);
-            int id = InputHelper.ReadValue("Turun Id-si", InputValidator.ValidateId);
-            Tour tour = _tourService.GetTourForUpdate(id);
+            Tour? tour = InputHelper.ReadEntity<Tour>("Turun Id-si", _tourService.GetTourForUpdate);
+            if (tour == null)
+                return;
+
+            int id = tour.Id;
             int activeSeats = _tourService.GetActiveSeatCount(id);
 
             string name = InputHelper.ReadValue("Ad", _tourService.ValidateName, tour.Name, tour.Name);
@@ -156,8 +159,11 @@ namespace TourBooking.Controllers
             }
 
             PrintTours(tours);
-            int id = InputHelper.ReadValue("Turun Id-si", InputValidator.ValidateId);
+            Tour? tour = InputHelper.ReadEntity<Tour>("Turun Id-si", _tourService.GetById);
+            if (tour == null)
+                return;
 
+            int id = tour.Id;
             int bookingCount = _tourService.GetBookingCount(id);
             if (bookingCount > 0)
                 ConsoleHelper.Warning(string.Format(ResponseMessage.TourBookingsWillBeDeleted, bookingCount));
@@ -230,9 +236,11 @@ namespace TourBooking.Controllers
             }
 
             PrintTours(tours);
-            int id = InputHelper.ReadValue("Turun Id-si", InputValidator.ValidateId);
-            Tour tour = _tourService.GetById(id);
-            int freeSeats = _tourService.GetAvailableSeats(id);
+            Tour? tour = InputHelper.ReadEntity<Tour>("Turun Id-si", _tourService.GetById);
+            if (tour == null)
+                return;
+
+            int freeSeats = _tourService.GetAvailableSeats(tour.Id);
 
             ConsoleHelper.Info($"{tour.Name}: {freeSeats} boş yer (tutum: {tour.Capacity}).");
         }

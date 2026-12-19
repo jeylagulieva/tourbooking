@@ -22,6 +22,14 @@ namespace Service.Helpers.Validators
             return ValidatePositiveInt(input, ResponseMessage.IdMustBePositive);
         }
 
+        public static int ValidateIdOrBack(string? input)
+        {
+            if (input?.Trim() == "0")
+                return 0;
+
+            return ValidateId(input);
+        }
+
         public static DateTime? ValidateOptionalDate(string? input, DateTime? dateFrom = null)
         {
             if (string.IsNullOrWhiteSpace(input))
