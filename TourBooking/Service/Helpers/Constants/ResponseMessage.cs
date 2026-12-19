@@ -51,7 +51,7 @@ namespace Service.Helpers.Constants
         public const string SeatCountMustBePositive = "Yer sayı 0-dan böyük olmalıdır.";
         public const string NotEnoughSeats = "Kifayət qədər boş yer yoxdur.";
         public const string TourAlreadyStarted = "Bu tur artıq başlayıb, rezervasiya etmək olmaz.";
-        public const string ActiveBookingExists = "Bu müştərinin bu turda artıq aktiv rezervasiyası var.";
+        public const string ActiveBookingExists = "Bu müştərinin bu turda artıq aktiv rezervasiyası var. Yer sayını dəyişmək üçün mövcud rezervasiyanı yeniləyin.(Update)";
         public const string BookingAlreadyCancelled = "Bu rezervasiya artıq ləğv olunub.";
         public const string CancelSuccess = "Rezervasiya ləğv olundu.";
         public const string NoBookingsYet = "Hələ heç bir rezervasiya yoxdur.";
