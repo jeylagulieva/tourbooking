@@ -44,6 +44,7 @@ namespace Service.Helpers.Constants
         public const string TourHasActiveBookings = "Bu turda aktiv rezervasiya var, istiqamət və tarix dəyişdirilə bilməz.";
         public const string DestinationHasDigits = "İstiqamətdə rəqəm ola bilməz.";
         public const string TourStartedCannotUpdate = "Bu tur artıq başlayıb, onu dəyişmək olmaz.";
+        public const string TourBookingsWillBeDeleted = "Bu turun {0} rezervasiyası da silinəcək.";
 
         // Booking
         public const string BookingNotFound = "Rezervasiya tapılmadı.";
