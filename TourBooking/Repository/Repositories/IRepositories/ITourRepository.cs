@@ -11,6 +11,7 @@ namespace Repository.Repositories.IRepositories
         List<Tour> Filter(string? destination, decimal? minPrice, decimal? maxPrice,
                           DateTime? dateFrom, DateTime? dateTo, bool ascending);
         List<(string Name, int BookedSeats)> GetMostBooked(int topCount);
+        List<Tour> GetBookableTours();
     }
 }
 

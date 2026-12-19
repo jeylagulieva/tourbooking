@@ -81,5 +81,18 @@ namespace Repository.Repositories
 
             return result.Select(x => (x.Name, x.BookedSeats)).ToList();
         }
+        public List<Tour> GetBookableTours()
+        {
+            using AppDbContext context = new AppDbContext();
+            DateTime today = DateTime.Today;
+
+            return context.Tours
+                .Where(t => t.StartDate >= today
+                         && t.Capacity > t.Bookings
+                                .Where(b => b.Status == BookingStatus.Active)
+                                .Sum(b => b.SeatCount))
+                .OrderBy(t => t.StartDate)
+                .ToList();
+        }
     }
 }
