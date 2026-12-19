@@ -19,6 +19,7 @@ namespace Service.Helpers.Constants
         public const string UnexpectedError = "Gözlənilməz xəta baş verdi. Yenidən cəhd edin.";
         public const string YesNoInvalid = "Yalnız b (bəli) və ya x (xeyr) daxil edin.";
         public const string DeleteCancelled = "Silmə ləğv edildi.";
+        public const string ExitMessage = "Proqramdan çıxılır. Sağ olun!";
 
         // Filtr və sıralama
         public const string MinGreaterThanMax = "Minimum dəyər maksimumdan böyük ola bilməz.";
