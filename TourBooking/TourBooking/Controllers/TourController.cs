@@ -214,15 +214,17 @@ namespace TourBooking.Controllers
                                                        input => InputValidator.ValidateOptionalDate(input));
             DateTime? dateTo = InputHelper.ReadValue("Son tarix (Enter = keç)",
                                                      input => InputValidator.ValidateOptionalDate(input, dateFrom));
-            int sortChoice = InputHelper.ReadValue("Qiymətə görə sıralama (1 artan, 2 azalan)",
-                                                   InputValidator.ValidateSortChoice);
-
-            List<Tour> result = _tourService.FilterTours(destination, minPrice, maxPrice, dateFrom, dateTo, sortChoice);
+            List<Tour> result = _tourService.FilterTours(destination, minPrice, maxPrice, dateFrom, dateTo, 1);
             if (result.Count == 0)
             {
                 ConsoleHelper.Info(ResponseMessage.NoResult);
                 return;
             }
+
+            int sortChoice = InputHelper.ReadValue("Qiymətə görə sıralama (1 artan, 2 azalan)",
+                                                   InputValidator.ValidateSortChoice);
+            if (sortChoice == 2)
+                result = _tourService.FilterTours(destination, minPrice, maxPrice, dateFrom, dateTo, sortChoice);
 
             PrintTours(result);
         }
