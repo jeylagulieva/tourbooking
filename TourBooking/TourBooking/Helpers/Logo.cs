@@ -55,7 +55,7 @@ namespace TourBooking.Helpers
 
                 DrawSlogan(width);
             }
-            catch (IOException)
+            catch (Exception)
             {
                 DrawBus(bus, 0);
             }

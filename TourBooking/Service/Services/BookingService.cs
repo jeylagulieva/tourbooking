@@ -109,7 +109,7 @@ namespace Service.Services
             throw new ValidationException(ResponseMessage.InvalidMenuChoice);
         }
 
-                public void Create(int tourId, string customerName, int seatCount)
+        public void Create(int tourId, string customerName, int seatCount)
         {
             Tour tour = ValidateTourForBooking(tourId);
             customerName = ValidateCustomerName(customerName);
