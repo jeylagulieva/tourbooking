@@ -8,6 +8,8 @@ using TourBooking.Helpers;
 Console.OutputEncoding = Encoding.UTF8;
 Console.InputEncoding = Encoding.UTF8;
 
+Logo.Show();
+
 TourRepository tourRepository = new TourRepository();
 BookingRepository bookingRepository = new BookingRepository();
 
