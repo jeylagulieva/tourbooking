@@ -7,6 +7,7 @@ namespace Repository.Data
     {
         public DbSet<Tour> Tours { get; set; }
         public DbSet<Booking> Bookings { get; set; }
+        public DbSet<User> Users { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -38,6 +39,14 @@ namespace Repository.Data
                 .HasIndex(b => new { b.TourId, b.CustomerName })
                 .IsUnique()
                 .HasFilter("[Status] = 1");
+
+            modelBuilder.Entity<User>().Property(u => u.FullName).IsRequired().HasMaxLength(100);
+            modelBuilder.Entity<User>().Property(u => u.Email).IsRequired().HasMaxLength(100);
+            modelBuilder.Entity<User>().Property(u => u.PasswordHash).IsRequired().HasMaxLength(64);
+
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.Email)
+                .IsUnique();
         }
     }
 }
